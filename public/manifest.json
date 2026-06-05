@@ -1,0 +1,10 @@
+{
+  "name": "Tanay Agro IMS",
+  "short_name": "Tanay Agro",
+  "description": "GST Invoice Management for Agronics Manufacturing",
+  "start_url": "/login",
+  "display": "standalone",
+  "background_color": "#052e16",
+  "theme_color": "#166534",
+  "icons": []
+}
