@@ -10,8 +10,9 @@ import { Header } from "./header";
 import { Breadcrumbs } from "./breadcrumbs";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { DataRefreshProvider } from "@/contexts/data-refresh-context";
 import { HelpGuideFab } from "@/components/shared/help-guide-fab";
+import { BrandedDocumentTitle } from "@/components/shared/branded-document-title";
+import { useCompanyBranding } from "@/hooks/useCompanyBranding";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -19,6 +20,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const pathname = usePathname();
+  const { shortName } = useCompanyBranding();
 
   useEffect(() => {
     if (isInitialized && !session) router.replace("/login");
@@ -39,7 +41,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <DataRefreshProvider>
+    <>
+      <BrandedDocumentTitle />
       <div className="flex h-screen overflow-hidden bg-background">
         <Sidebar expanded={sidebarExpanded} onExpandedChange={setSidebarExpanded} />
 
@@ -54,7 +57,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setMobileOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
-            <span className="font-semibold text-sm">Tanay Agro</span>
+            <span className="font-semibold text-sm truncate">{shortName}</span>
           </div>
 
           <Header />
@@ -66,6 +69,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <HelpGuideFab />
         </div>
       </div>
-    </DataRefreshProvider>
+    </>
   );
 }

@@ -44,7 +44,7 @@ function GuidePDFDocument() {
           <Text key={s.id} style={styles.bullet}>{i + 1}. {s.title}</Text>
         ))}
 
-        <Text style={styles.footer}>Tanay Agro IMS User Guide · Advora Labs · Confidential demo handoff document</Text>
+        <Text style={styles.footer}>{GUIDE_PRODUCT_NAME} User Guide · Advora Labs · Confidential demo handoff document</Text>
       </Page>
 
       <Page size="A4" style={styles.page}>
@@ -69,7 +69,7 @@ function GuidePDFDocument() {
             <Text style={styles.paragraph}>{r.access}</Text>
           </View>
         ))}
-        <Text style={styles.footer}>Tanay Agro IMS User Guide · Page 2</Text>
+        <Text style={styles.footer}>{GUIDE_PRODUCT_NAME} User Guide · Page 2</Text>
       </Page>
 
       {USER_GUIDE_SECTIONS.map((section) => (
@@ -99,7 +99,7 @@ function GuidePDFDocument() {
               ))}
             </View>
           ))}
-          <Text style={styles.footer}>Tanay Agro IMS User Guide · {section.title}</Text>
+          <Text style={styles.footer}>{GUIDE_PRODUCT_NAME} User Guide · {section.title}</Text>
         </Page>
       ))}
     </Document>
@@ -108,5 +108,5 @@ function GuidePDFDocument() {
 
 export async function downloadUserGuidePDF(): Promise<void> {
   const blob = await pdf(<GuidePDFDocument />).toBlob();
-  saveAs(blob, `Tanay_Agro_IMS_User_Guide_${format(new Date(), "yyyy-MM-dd")}.pdf`);
+  saveAs(blob, `BMS_User_Guide_${format(new Date(), "yyyy-MM-dd")}.pdf`);
 }

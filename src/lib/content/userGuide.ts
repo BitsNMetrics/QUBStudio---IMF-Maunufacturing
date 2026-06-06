@@ -1,3 +1,6 @@
+import { DEMO_CREDENTIALS } from "@/lib/seed/demoData";
+import { PLATFORM_NAME } from "@/lib/branding";
+
 export interface GuideStep {
   title: string;
   description: string;
@@ -13,12 +16,7 @@ export interface GuideSection {
   children?: { title: string; bullets: string[] }[];
 }
 
-export const DEMO_CREDENTIALS = [
-  { role: "Admin", email: "admin@tanayagro.com", password: "admin123" },
-  { role: "Accountant", email: "accounts@tanayagro.com", password: "accounts123" },
-  { role: "Sales", email: "sales@tanayagro.com", password: "sales123" },
-  { role: "Production", email: "production@tanayagro.com", password: "prod123" },
-];
+export { DEMO_CREDENTIALS };
 
 export const ROLE_MATRIX = [
   {
@@ -43,10 +41,10 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
   {
     id: "overview",
     title: "What Is This System?",
-    summary: "Tanay Agro IMS is a complete business management demo for an agronics distributor — built by Advora Labs.",
+    summary: "White-label business management demo for distributors and manufacturers — built by Advora Labs.",
     paragraphs: [
-      "Tanay Agro Industries sells agricultural inputs (fertilizers, seeds, pesticides, micronutrients, bio products, etc.) to dealers across India. This app helps them run day-to-day operations: selling to dealers on credit, collecting payments, tracking stock, buying from suppliers, and filing GST summaries.",
-      "Think of it as one place for sales, finance, warehouse, and management — instead of Excel sheets, WhatsApp messages, and paper invoices.",
+      "This platform covers sales, finance, warehouse, and management in one place — dealers, GST invoices, payments, inventory, purchases, and reports.",
+      "Rebrand for any stakeholder: Settings → Company → set name, tagline, and logo. Changes apply on login, sidebar, invoices, and PDFs instantly after save.",
       "This is a client demo. All data lives in your browser (localStorage). There is no cloud server, no real email/WhatsApp, and no sync between two computers.",
     ],
     bullets: [
@@ -66,15 +64,15 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
         title: "What is Agronics?",
         bullets: [
           "Agronics = agriculture + organics — products used by farmers and dealers: fertilizers, seeds, pesticides, growth promoters, bio/organic inputs, equipment",
-          "Tanay Agro is a manufacturer/distributor — they sell to dealers (not directly to every farmer in this demo)",
+          "Your company is typically a manufacturer/distributor — they sell to dealers (not directly to every end customer in this demo)",
           "Dealers buy on credit (pay later), usually with 30–60 day payment terms",
         ],
       },
       {
         title: "Key people & records",
         bullets: [
-          "Dealer — your customer (shop/distributor who buys from Tanay Agro). Has GSTIN, credit limit, and payment terms",
-          "Supplier — who Tanay Agro buys raw materials or goods from (purchase orders)",
+          "Dealer — your customer (shop/distributor who buys from you). Has GSTIN, credit limit, and payment terms",
+          "Supplier — who your company buys raw materials or goods from (purchase orders)",
           "Product — item in catalog with HSN code, GST rate, sale price, and stock quantity",
           "Invoice — tax bill to dealer; reduces stock when finalized",
           "Payment — money received from dealer; applied to open invoices",
@@ -85,7 +83,7 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
         bullets: [
           "GSTIN — 15-character tax ID for registered businesses",
           "HSN — product classification code used on invoices for GST returns",
-          "CGST + SGST — when Tanay Agro and dealer are in the same state (split tax)",
+          "CGST + SGST — when your company and dealer are in the same state (split tax)",
           "IGST — when dealer is in a different state (integrated tax)",
           "GSTR-1 — monthly outward supply return; this demo exports a lite B2B summary, not government filing format",
         ],
@@ -128,6 +126,7 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
     steps: [
       { title: "Open the app", description: "Run npm run dev and open http://localhost:3000 (or your deployed URL)" },
       { title: "Log in", description: "Use demo credentials below. Admin is best for full client demos. Sales/Accountant/Production show role-restricted menus." },
+      { title: "Rebrand for a demo", description: "Settings → Company → update name, tagline, logo → Save. Login page and all PDFs update for that stakeholder." },
       { title: "Reset demo data", description: "Before each presentation: Settings → Demo Reset → Restore Demo Data. Gives consistent dealers, invoices, and numbers." },
       { title: "Find help anytime", description: "Help button (bottom-right) opens this guide. Settings → Documentation has the full guide. Download PDF for offline handoff." },
       { title: "Quick search", description: "Press Ctrl+K (Windows) or ⌘K (Mac) to jump to dealers, products, or invoices." },
@@ -213,7 +212,7 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
       {
         title: "Dealers",
         bullets: [
-          "Purpose: master list of customers who buy from Tanay Agro",
+          "Purpose: master list of customers who buy from your company",
           "Create dealer: name, contact, phone, email, address, city, state, pincode, GSTIN (required), credit terms (days), credit limit (₹), opening balance, notes, tags",
           "List filters: search, state, active/inactive, outstanding range (Zero / ₹1–50K / ₹50K–1L / Above ₹1L)",
           "Export: Excel download of filtered dealer list",
@@ -229,7 +228,7 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
       {
         title: "Products",
         bullets: [
-          "Purpose: catalog of everything Tanay Agro sells or tracks in stock",
+          "Purpose: catalog of everything your company sells or tracks in stock",
           "Fields: name, HSN code, category, unit (kg/litre/bag etc.), GST rate (0/5/12/18/28%), MRP, sale price, stock qty, low-stock threshold, active flag",
           "Categories: Fertilizers, Seeds, Pesticides, Micronutrients, Bio Products, Organic, Growth Promoters, Equipment",
           "Stock status pills: In Stock, Low Stock (at/below threshold), Out of Stock (zero)",
@@ -344,7 +343,7 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
       {
         title: "Suppliers",
         bullets: [
-          "Purpose: master list of vendors Tanay Agro buys from",
+          "Purpose: master list of vendors your company buys from",
           "Fields: name, contact, phone, email, address, city, state, pincode, GSTIN, payment terms (days), active flag",
           "Detail page: purchase history and accounts-payable style outstanding",
           "Create/edit in dialog from list page",
@@ -456,9 +455,10 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
     summary: "Settings → only Admin can change most values. All roles with settings.view can open the page.",
     children: [
       {
-        title: "Company tab",
+        title: "Company tab (branding)",
         bullets: [
-          "Company logo — PNG/JPG max 500 KB; appears on invoice PDFs; stored as base64 in browser",
+          "Company name & tagline — shown on login page, sidebar, and auth screens (white-label for each stakeholder demo)",
+          "Company logo — PNG/JPG max 500 KB; appears on invoice PDFs and login; stored as base64 in browser",
           "Name, tagline, full address, city, state, pincode — printed on invoices and statements",
           "Phone, email — contact on documents",
           "GSTIN, PAN — tax identity; GSTIN + state drive CGST/SGST vs IGST on every invoice",
@@ -587,5 +587,5 @@ export const USER_GUIDE_SECTIONS: GuideSection[] = [
   },
 ];
 
-export const GUIDE_VERSION = "2.0";
-export const GUIDE_PRODUCT_NAME = "Tanay Agro IMS";
+export const GUIDE_VERSION = "2.1";
+export const GUIDE_PRODUCT_NAME = PLATFORM_NAME;

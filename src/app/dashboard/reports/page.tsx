@@ -29,6 +29,7 @@ import { Badge } from "@/components/ui/badge";
 import { PaymentModePill, AgingBucketPill, CategoryPill } from "@/components/shared/value-pill";
 import {
   getDealers, getInvoices, getPayments, getDealerById, getProducts, getPurchases,
+  getCompanySettings,
 } from "@/lib/repositories";
 import { isBillableInvoice } from "@/lib/services/invoiceService";
 import { buildDealerLedger, getDealerOutstanding } from "@/lib/services/ledgerService";
@@ -246,9 +247,8 @@ export default function ReportsPage() {
   const handleExportStatementPdf = () => {
     if (!dealer) { toast.error("Select a dealer"); return; }
     const balance = getDealerOutstanding(dealer, data.invoices, data.payments);
-    void downloadStatementPDF(dealer, statementLedger, balance, statementRange.label);
+    void downloadStatementPDF(getCompanySettings(), dealer, statementLedger, balance, statementRange.label);
     toast.success("Statement PDF downloaded");
-    toast.success("Statement exported (text format — PDF coming soon)");
   };
 
   const addCompareDealer = (id: string) => {

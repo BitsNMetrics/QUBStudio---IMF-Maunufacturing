@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Leaf, User, Mail, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { User, Mail, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout";
+import { BrandedDocumentTitle } from "@/components/shared/branded-document-title";
+import { CompanyBrandMark } from "@/components/shared/company-brand-mark";
+import { useCompanyBranding } from "@/hooks/useCompanyBranding";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +23,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [focused, setFocused] = useState<"name" | "email" | "password" | null>(null);
+  const { name: companyName, tagline, logoBase64 } = useCompanyBranding();
 
   useEffect(() => {
     if (isInitialized && session) router.replace("/dashboard");
@@ -29,7 +33,7 @@ export default function SignupPage() {
     e.preventDefault();
     const success = signup(name, email, password);
     if (success) {
-      toast.success("Account created! Welcome to Tanay Agro.");
+      toast.success(`Account created! Welcome to ${companyName}.`);
       router.push("/dashboard");
     } else {
       toast.error("Email already registered");
@@ -44,16 +48,9 @@ export default function SignupPage() {
 
   return (
     <AuthSplitLayout>
-      <div className="mb-8 flex items-center gap-3 lg:hidden">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/25">
-          <Leaf className="h-5 w-5" />
-        </div>
-        <div>
-          <p className="text-lg font-semibold tracking-tight">Tanay Agro</p>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Business Management
-          </p>
-        </div>
+      <BrandedDocumentTitle />
+      <div className="mb-8 lg:hidden">
+        <CompanyBrandMark name={companyName} tagline={tagline} logoBase64={logoBase64} size="md" />
       </div>
 
       <div className="mb-8">

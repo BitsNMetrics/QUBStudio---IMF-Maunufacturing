@@ -6,8 +6,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Tanay Agro — Invoice Management System",
-  description: "GST-compliant invoice management for agronics manufacturing business",
+  title: "Business Management System",
+  description: "GST-compliant inventory, billing, and collections — white-label demo by Advora Labs",
   manifest: "/manifest.json",
 };
 

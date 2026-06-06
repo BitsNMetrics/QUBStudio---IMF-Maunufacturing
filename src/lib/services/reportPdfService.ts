@@ -1,18 +1,19 @@
 import { format, parseISO } from "date-fns";
 import { saveAs } from "file-saver";
-import type { Dealer, LedgerEntry } from "@/types";
+import type { CompanySettings, Dealer, LedgerEntry } from "@/types";
 import { formatCurrency } from "@/lib/utils";
 
 export { downloadStatementPDF } from "@/components/pdf/statement-pdf";
 
 export function exportStatementToText(
+  company: Pick<CompanySettings, "name" | "email">,
   dealer: Dealer,
   ledger: LedgerEntry[],
   closingBalance: number,
   periodLabel: string
 ): string {
   const lines: string[] = [
-    "TANAY AGRO — DEALER STATEMENT",
+    `${company.name.toUpperCase()} — DEALER STATEMENT`,
     "=".repeat(50),
     "",
     `Dealer: ${dealer.name}`,
@@ -40,18 +41,19 @@ export function exportStatementToText(
   lines.push("-".repeat(50));
   lines.push(`Closing Balance: ${formatCurrency(closingBalance)}`);
   lines.push("");
-  lines.push("This is a computer-generated statement. For queries, contact Tanay Agro accounts.");
+  lines.push(`This is a computer-generated statement. For queries, contact ${company.email || "accounts"}.`);
 
   return lines.join("\n");
 }
 
 export function downloadStatementText(
+  company: Pick<CompanySettings, "name" | "email">,
   dealer: Dealer,
   ledger: LedgerEntry[],
   closingBalance: number,
   periodLabel: string
 ): void {
-  const content = exportStatementToText(dealer, ledger, closingBalance, periodLabel);
+  const content = exportStatementToText(company, dealer, ledger, closingBalance, periodLabel);
   const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
   const filename = `statement_${dealer.name.replace(/\s+/g, "_")}_${periodLabel.replace(/\s+/g, "_")}.txt`;
   saveAs(blob, filename);

@@ -21,6 +21,7 @@ import { useDataRefresh } from "@/hooks/useDataRefresh";
 import { usePermission } from "@/hooks/usePermission";
 import type { StockWarningMode, CreditLimitMode, UserRole } from "@/types";
 import { HelpGuidePanel } from "@/components/shared/help-guide-panel";
+import { CompanyBrandMark } from "@/components/shared/company-brand-mark";
 import { GUIDE_VERSION } from "@/lib/content/userGuide";
 
 export default function SettingsPage() {
@@ -127,11 +128,28 @@ export default function SettingsPage() {
           {canManage && <TabsTrigger value="demo">Demo Reset</TabsTrigger>}
         </TabsList>
 
-        <TabsContent value="company" className="mt-6">
+        <TabsContent value="company" className="mt-6 space-y-6">
+          <Card className="border-primary/20 bg-primary/[0.03]">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base">White-label branding</CardTitle>
+              <CardDescription>
+                Company name, tagline, and logo appear on login, sidebar, invoices, quotations, and PDFs.
+                Change these before each stakeholder demo — no code changes needed.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <CompanyBrandMark
+                name={company.name}
+                tagline={company.tagline}
+                logoBase64={company.logoBase64}
+                size="md"
+              />
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader>
               <CardTitle>Company Profile</CardTitle>
-              <CardDescription>Tanay Agro business details for invoices and documents</CardDescription>
+              <CardDescription>Business details printed on invoices, statements, and documents</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-2">
               <FormField label="Company Logo" className="md:col-span-2">
@@ -399,7 +417,7 @@ export default function SettingsPage() {
                 <CardTitle className="flex items-center gap-2">
                   <RotateCcw className="h-5 w-5" /> Demo Reset
                 </CardTitle>
-                <CardDescription>Reset all data to pre-loaded Tanay Agro demo dataset</CardDescription>
+                <CardDescription>Reset all data to the default demo dataset (generic company name and sample records)</CardDescription>
               </CardHeader>
               <CardContent>
                 <Button variant="destructive" onClick={() => setResetOpen(true)}>Reset to Demo Data</Button>

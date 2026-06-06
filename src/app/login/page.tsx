@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Leaf, Mail, Lock, ArrowRight, Shield, Calculator, TrendingUp, Factory, Eye, EyeOff,
+  Mail, Lock, ArrowRight, Shield, Calculator, TrendingUp, Factory, Eye, EyeOff,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout";
+import { BrandedDocumentTitle } from "@/components/shared/branded-document-title";
+import { CompanyBrandMark } from "@/components/shared/company-brand-mark";
+import { useCompanyBranding } from "@/hooks/useCompanyBranding";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,6 +32,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [focused, setFocused] = useState<"email" | "password" | null>(null);
+  const { name, tagline, logoBase64 } = useCompanyBranding();
 
   useEffect(() => {
     if (isInitialized && session) router.replace("/dashboard");
@@ -53,17 +57,9 @@ export default function LoginPage() {
 
   return (
     <AuthSplitLayout>
-      {/* Mobile brand strip */}
-      <div className="mb-8 flex items-center gap-3 lg:hidden">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/25">
-          <Leaf className="h-5 w-5" />
-        </div>
-        <div>
-          <p className="text-lg font-semibold tracking-tight">Tanay Agro</p>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Business Management
-          </p>
-        </div>
+      <BrandedDocumentTitle />
+      <div className="mb-8 lg:hidden">
+        <CompanyBrandMark name={name} tagline={tagline} logoBase64={logoBase64} size="md" />
       </div>
 
       <div className="mb-8">
@@ -72,7 +68,7 @@ export default function LoginPage() {
           Sign in to your workspace
         </h1>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          Access invoices, inventory, payments, and reports for your agronics business.
+          Access invoices, inventory, payments, and reports for your business.
         </p>
       </div>
 
@@ -97,7 +93,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 onFocus={() => setFocused("email")}
                 onBlur={() => setFocused(null)}
-                placeholder="admin@tanayagro.com"
+                placeholder="admin@demo.com"
                 autoComplete="email"
                 required
               />

@@ -31,6 +31,7 @@ import { buildAgingReport } from "@/lib/services/agingService";
 import { isBillableInvoice } from "@/lib/services/invoiceService";
 import { usePermission } from "@/hooks/usePermission";
 import { useDataRefresh } from "@/hooks/useDataRefresh";
+import { useCompanyBranding } from "@/hooks/useCompanyBranding";
 import { useAuthStore } from "@/stores/authStore";
 import { getItem, setItem } from "@/lib/storage";
 import type { UserRole } from "@/types";
@@ -105,6 +106,7 @@ export default function DashboardPage() {
   const { can, role } = usePermission();
   const { tick, refresh } = useDataRefresh();
   const session = useAuthStore((s) => s.session);
+  const { shortName } = useCompanyBranding();
   const [preset, setPreset] = useState<DateRangePreset>("this_quarter");
   const [customFrom, setCustomFrom] = useState("");
   const [customTo, setCustomTo] = useState("");
@@ -240,7 +242,7 @@ export default function DashboardPage() {
     <div>
       <PageToolbar
         title="Dashboard"
-        description={session ? `Welcome back, ${session.name}` : "360° business visibility for Tanay Agro"}
+        description={session ? `Welcome back, ${session.name}` : `360° business visibility for ${shortName}`}
         onRefresh={refresh}
         dateRange={
           <DateRangePicker

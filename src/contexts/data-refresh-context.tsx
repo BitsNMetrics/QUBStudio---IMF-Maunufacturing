@@ -10,6 +10,8 @@ interface DataRefreshContextValue {
 
 const DataRefreshContext = createContext<DataRefreshContextValue | null>(null);
 
+export { DataRefreshContext };
+
 export function DataRefreshProvider({ children }: { children: React.ReactNode }) {
   const [tick, setTick] = useState(0);
   const refresh = useCallback(() => {

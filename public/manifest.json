@@ -1,10 +1,9 @@
 {
-  "name": "Tanay Agro IMS",
-  "short_name": "Tanay Agro",
-  "description": "GST Invoice Management for Agronics Manufacturing",
+  "name": "Business Management System",
+  "short_name": "BMS Demo",
+  "description": "White-label GST billing, inventory, and collections demo",
   "start_url": "/login",
   "display": "standalone",
-  "background_color": "#052e16",
-  "theme_color": "#166534",
-  "icons": []
+  "background_color": "#ffffff",
+  "theme_color": "#4c1d95"
 }

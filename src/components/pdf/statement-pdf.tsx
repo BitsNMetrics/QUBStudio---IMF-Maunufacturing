@@ -3,7 +3,7 @@
 import { Document, Page, Text, View, StyleSheet, pdf } from "@react-pdf/renderer";
 import { saveAs } from "file-saver";
 import { format, parseISO } from "date-fns";
-import type { Dealer, LedgerEntry } from "@/types";
+import type { CompanySettings, Dealer, LedgerEntry } from "@/types";
 import { formatCurrency } from "@/lib/utils";
 import { PDF_BRAND_COLOR } from "@/lib/theme";
 
@@ -22,19 +22,21 @@ const styles = StyleSheet.create({
 });
 
 interface StatementPDFProps {
+  companyName: string;
+  companyEmail: string;
   dealer: Dealer;
   ledger: LedgerEntry[];
   closingBalance: number;
   periodLabel: string;
 }
 
-function StatementPDFDocument({ dealer, ledger, closingBalance, periodLabel }: StatementPDFProps) {
+function StatementPDFDocument({ companyName, companyEmail, dealer, ledger, closingBalance, periodLabel }: StatementPDFProps) {
   return (
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
           <Text style={styles.title}>DEALER STATEMENT</Text>
-          <Text style={styles.subtitle}>Tanay Agro Industries Pvt. Ltd.</Text>
+          <Text style={styles.subtitle}>{companyName}</Text>
           <Text style={{ marginTop: 8 }}>{dealer.name}</Text>
           <Text>{dealer.address}, {dealer.city}, {dealer.state} - {dealer.pincode}</Text>
           <Text>GSTIN: {dealer.gstin}</Text>
@@ -69,7 +71,7 @@ function StatementPDFDocument({ dealer, ledger, closingBalance, periodLabel }: S
         </View>
 
         <Text style={{ marginTop: 24, fontSize: 8, color: "#666" }}>
-          This is a computer-generated statement. For queries, contact Tanay Agro accounts.
+          This is a computer-generated statement. For queries, contact {companyEmail || "accounts"}.
         </Text>
       </Page>
     </Document>
@@ -77,13 +79,21 @@ function StatementPDFDocument({ dealer, ledger, closingBalance, periodLabel }: S
 }
 
 export async function downloadStatementPDF(
+  company: Pick<CompanySettings, "name" | "email">,
   dealer: Dealer,
   ledger: LedgerEntry[],
   closingBalance: number,
   periodLabel: string
 ): Promise<void> {
   const blob = await pdf(
-    <StatementPDFDocument dealer={dealer} ledger={ledger} closingBalance={closingBalance} periodLabel={periodLabel} />
+    <StatementPDFDocument
+      companyName={company.name}
+      companyEmail={company.email}
+      dealer={dealer}
+      ledger={ledger}
+      closingBalance={closingBalance}
+      periodLabel={periodLabel}
+    />
   ).toBlob();
   saveAs(blob, `statement_${dealer.name.replace(/\s+/g, "_")}_${periodLabel.replace(/\s+/g, "_")}.pdf`);
 }

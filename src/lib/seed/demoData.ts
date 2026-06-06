@@ -4,7 +4,7 @@ import { calculateLineItem, calculateInvoiceTotals } from "@/lib/services/gstCal
 import { computeDueDate, generateInvoiceNumber, resolveInvoiceStatus } from "@/lib/services/invoiceService";
 import { generateId } from "@/lib/utils";
 
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 const COMPANY_STATE = "Maharashtra";
 
@@ -103,10 +103,10 @@ function createProducts(): Product[] {
 
 function createUsers(): User[] {
   return [
-    { id: "user-admin", email: "admin@tanayagro.com", passwordHash: hashPassword("admin123"), name: "Tanay Patil", role: "admin", isActive: true, createdAt: new Date().toISOString() },
-    { id: "user-accountant", email: "accounts@tanayagro.com", passwordHash: hashPassword("accounts123"), name: "Priya Deshmukh", role: "accountant", isActive: true, createdAt: new Date().toISOString() },
-    { id: "user-sales", email: "sales@tanayagro.com", passwordHash: hashPassword("sales123"), name: "Amit Kulkarni", role: "sales", isActive: true, createdAt: new Date().toISOString() },
-    { id: "user-production", email: "production@tanayagro.com", passwordHash: hashPassword("prod123"), name: "Vikram Shinde", role: "production", isActive: true, createdAt: new Date().toISOString() },
+    { id: "user-admin", email: "admin@demo.com", passwordHash: hashPassword("admin123"), name: "Admin User", role: "admin", isActive: true, createdAt: new Date().toISOString() },
+    { id: "user-accountant", email: "accounts@demo.com", passwordHash: hashPassword("accounts123"), name: "Finance User", role: "accountant", isActive: true, createdAt: new Date().toISOString() },
+    { id: "user-sales", email: "sales@demo.com", passwordHash: hashPassword("sales123"), name: "Sales User", role: "sales", isActive: true, createdAt: new Date().toISOString() },
+    { id: "user-production", email: "production@demo.com", passwordHash: hashPassword("prod123"), name: "Ops User", role: "production", isActive: true, createdAt: new Date().toISOString() },
   ];
 }
 
@@ -327,17 +327,17 @@ export function createDemoData(): AppData {
     users,
     company: {
       id: "company-1",
-      name: "Tanay Agro Industries Pvt. Ltd.",
-      tagline: "Quality Agronics Solutions Since 1998",
-      address: "Plot No. 42, MIDC Industrial Area",
+      name: "Your Company Pvt. Ltd.",
+      tagline: "Business Management Demo",
+      address: "Plot No. 42, Industrial Area",
       city: "Pune",
       state: COMPANY_STATE,
       pincode: "411057",
       phone: "+91 98765 43210",
-      email: "info@tanayagro.com",
-      gstin: "27AABCT1234Z1",
-      pan: "AABCT1234Z",
-      invoicePrefix: "TA",
+      email: "info@demo.com",
+      gstin: "27AABCD1234Z1",
+      pan: "AABCD1234Z",
+      invoicePrefix: "INV",
       invoiceStartNumber: 1,
       defaultCreditDays: 60,
       bankName: "State Bank of India",
@@ -346,8 +346,8 @@ export function createDemoData(): AppData {
       stockWarningMode: "warn",
       creditLimitMode: "warn",
       purchasePrefix: "PO",
-      quotationPrefix: "TA",
-      challanPrefix: "TA",
+      quotationPrefix: "QT",
+      challanPrefix: "DC",
     },
     activityLogs: activityLogs,
     dealers,
@@ -365,8 +365,8 @@ export function createDemoData(): AppData {
 }
 
 export const DEMO_CREDENTIALS = [
-  { role: "Admin", email: "admin@tanayagro.com", password: "admin123" },
-  { role: "Accountant", email: "accounts@tanayagro.com", password: "accounts123" },
-  { role: "Sales", email: "sales@tanayagro.com", password: "sales123" },
-  { role: "Production", email: "production@tanayagro.com", password: "prod123" },
+  { role: "Admin", email: "admin@demo.com", password: "admin123" },
+  { role: "Accountant", email: "accounts@demo.com", password: "accounts123" },
+  { role: "Sales", email: "sales@demo.com", password: "sales123" },
+  { role: "Production", email: "production@demo.com", password: "prod123" },
 ];

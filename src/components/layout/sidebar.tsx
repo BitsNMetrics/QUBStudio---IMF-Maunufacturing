@@ -5,14 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, Users, Package, FileText, IndianRupee, BarChart3,
-  ShoppingCart, Factory, Warehouse, Settings, Leaf, Truck,
+  ShoppingCart, Factory, Warehouse, Settings, Truck,
   FileCheck, FileMinus, ScrollText, Truck as TruckIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getNavItemsForRole } from "@/lib/rbac/permissions";
 import { useAuthStore } from "@/stores/authStore";
+import { useCompanyBranding } from "@/hooks/useCompanyBranding";
+import { CompanyBrandMark } from "@/components/shared/company-brand-mark";
 import { Badge } from "@/components/ui/badge";
-
+import { POWERED_BY } from "@/lib/branding";
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   LayoutDashboard, Users, Package, FileText, IndianRupee, BarChart3,
   ShoppingCart, Factory, Warehouse, Settings, Truck,
@@ -29,7 +31,7 @@ export function Sidebar({ mobile, expanded: controlledExpanded, onExpandedChange
   const pathname = usePathname();
   const session = useAuthStore((s) => s.session);
   const navItems = session ? getNavItemsForRole(session.role) : [];
-  const [internalExpanded, setInternalExpanded] = useState(false);
+  const { name, tagline, logoBase64, shortName } = useCompanyBranding();  const [internalExpanded, setInternalExpanded] = useState(false);
 
   const expanded = mobile ? true : (controlledExpanded ?? internalExpanded);
 
@@ -49,17 +51,28 @@ export function Sidebar({ mobile, expanded: controlledExpanded, onExpandedChange
       onMouseLeave={() => !mobile && setExpanded(false)}
     >
       <div className={cn("flex h-14 shrink-0 items-center border-b px-3", expanded ? "gap-3" : "justify-center")}>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Leaf className="h-4 w-4" />
-        </div>
-        {expanded && (
-          <div className="min-w-0 overflow-hidden">
-            <p className="truncate text-sm font-semibold text-foreground">Tanay Agro</p>
-            <p className="truncate text-xs text-slate-600">Business Management</p>
+        {expanded ? (
+          <CompanyBrandMark
+            name={shortName}
+            tagline={tagline}
+            logoBase64={logoBase64}
+            size="sm"
+            showTagline
+            className="min-w-0 flex-1"
+          />
+        ) : (
+          <div
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground overflow-hidden"
+            title={name}
+          >
+            {logoBase64 ? (
+              <img src={logoBase64} alt="" className="h-full w-full object-contain bg-white p-0.5" />
+            ) : (
+              <span className="text-xs font-bold">{name.charAt(0)}</span>
+            )}
           </div>
         )}
       </div>
-
       <nav className="flex-1 space-y-1 overflow-y-auto overflow-x-hidden p-2">
         {navItems.map((item) => {
           const Icon = iconMap[item.icon] || LayoutDashboard;
@@ -93,7 +106,7 @@ export function Sidebar({ mobile, expanded: controlledExpanded, onExpandedChange
 
       {expanded && !mobile && (
         <div className="shrink-0 border-t px-4 py-3">
-          <p className="text-xs text-slate-500">Powered by Advora Labs</p>
+          <p className="text-xs text-slate-500">{POWERED_BY}</p>
         </div>
       )}
     </aside>
